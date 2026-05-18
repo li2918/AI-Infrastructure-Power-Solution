@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>海外规格手册 · 永昌电力</title>
+<meta name="description" content="永昌电力 AI 基础设施电力解决方案战略系列报告">
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="index.html">
+      <div class="logo">YC</div>
+      <div class="name">永昌电力 <small>AI-Power Strategy</small></div>
+    </a>
+    <div class="nav-links">
+      <a class="nav-link " href="strategy.html">战略报告</a>
+      <a class="nav-link " href="export.html">外贸打法</a>
+      <a class="nav-link active" href="specs.html">海外规格</a>
+      <a class="nav-link " href="overseas.html">出海深度</a>
+      <a class="nav-link " href="products.html">产品规格</a>
+      <a class="nav-link " href="financial.html">财务模型</a>
+      <a class="nav-link " href="bp.html">English BP</a>
+      <span class="nav-badge">CONFIDENTIAL</span>
+    </div>
+  </div>
+</nav>
+
+<div class="layout">
+  <aside class="sidebar">
+    <a class="back" href="index.html">← 返回首页</a>
+    <h4>目录</h4>
+    <ul class="toc" id="toc"></ul>
+  </aside>
+
+  <main class="content" id="content"></main>
+</div>
+
+<footer class="foot">
+  <div class="seal">— YC Power Strategy Series 2026 —</div>
+  <div>
+    <a href="index.html">首页</a> ·
+    <a href="strategy.html">战略报告</a> ·
+    <a href="export.html">外贸打法</a> ·
+    <a href="specs.html">海外规格</a> ·
+    <a href="overseas.html">出海深度</a> ·
+    <a href="products.html">产品规格</a> ·
+    <a href="financial.html">财务模型</a> ·
+    <a href="bp.html">English BP</a>
+  </div>
+  <div style="margin-top: 12px; font-size: 11px; color: var(--ink-mute);">
+    Confidential · For Internal Discussion Only · v1.0 · 2026-05-17
+  </div>
+</footer>
+
+<script type="text/markdown" id="md-source">
+# 永昌电力 · 海外市场技术规格手册
+## *Overseas Market Technical Specifications Reference*
+
+> **报告代号**：YC-TECHSPEC-2026
+> **基准日**：2026-05-17
+> **报告性质**：工程团队产品配置 + 外贸销售技术应对 双用途参考
+> **适用对象**：产品工程师 / 外贸销售 / 投标技术 / 售后
+> **配套阅读**：《外贸打法手册.md》《Hero产品规格书.md》
+
+---
+
+## 0. 文档说明
+
+外贸销售最常被问的技术问题：
+1. "你们的产品是 60Hz 吗？"
+2. "符合 UL 认证吗？NEMA 几级防护？"
+3. "AIC 多少？" / "SCCR 多少？"（美国客户常问）
+4. "线规用 AWG 还是 mm²？"
+5. "接地系统是 TN-S 还是 TT？"
+
+如果不能在 24 小时内给出技术明确答案，**询盘转化率会大幅下降**。本手册解决这个问题。
+
+**核心覆盖**：美国（最详细）+ 中东 + 东南亚 + 印度 + 欧盟（参考）+ 其他主要市场。
+
+---
+
+## 1. 全球电力规格大图
+
+### 1.1 电压频率全球分布
+
+```
+┌──────────────────────────────────────────────────────────────────┐
+│ 60 Hz 体系                  50 Hz 体系                            │
+├──────────────────────────────────────────────────────────────────┤
+│ 🇺🇸 美国 / 🇨🇦 加拿大       🌍 其余所有国家                       │
+│ 🇲🇽 墨西哥                                                        │
+│ 🇧🇷 巴西 (60Hz)            🇦🇷 阿根廷 (50Hz)                      │
+│ 🇨🇴 哥伦比亚 (60Hz)        🇨🇱 智利 (50Hz)                        │
+│ 🇸🇦 沙特 (60Hz!) ★         🇦🇪 UAE (50Hz)                         │
+│ 🇰🇷 韩国 (60Hz)            🇯🇵 日本 (50Hz 东 / 60Hz 西) ★          │
+│ 🇹🇼 台湾 (60Hz)            🇨🇳 中国 / 🇪🇺 欧盟 / 🇮🇳 印度 / 🇮🇩 印尼  │
+│ 🇵🇭 菲律宾 (60Hz)                                                 │
+└──────────────────────────────────────────────────────────────────┘
+
+⚠️ 注意特殊情况:
+- 沙特: 主要 60Hz, 部分东部省 50Hz, 设计需具体核实
+- 日本: 富士川以东 50Hz, 以西 60Hz (内部并存)
+- 巴西: 部分地区 60Hz / 50Hz 混合
+```
+
+### 1.2 低压（LV）电压等级对照
+
+| 国家/地区 | 三相系统 | 单相 | 备注 |
+|---|---|---|---|
+| 🇺🇸 美国 - 商用/工业 | **480Y/277V** | 277V | AIDC 主流 |
+| 🇺🇸 美国 - 住宅/小商业 | 208Y/120V | 120V | |
+| 🇺🇸 美国 - 大工业 | 600V (≤600V 体系) | — | 重工业 |
+| 🇨🇦 加拿大 | 600Y/347V | 347V | 加拿大特色 |
+| 🌍 中国/欧洲/中东大部分 | **400Y/230V** | 230V | IEC 标准 |
+| 🇨🇳 中国 | 380Y/220V | 220V | GB 标准 |
+| 🇸🇦 沙特 | 380/220V, 60Hz | 220V | 与中国电压相同但频率不同 |
+| 🇦🇪 UAE | 400/230V, 50Hz | 230V | 标准 IEC |
+| 🇮🇳 印度 | 415/240V | 240V | 略高于中国 |
+| 🇮🇩 印尼 | 400/230V | 230V | |
+| 🇯🇵 日本 | 200V | 100V | 特殊低 |
+| 🇹🇼 台湾 | 220V | 110V | |
+| 🇧🇷 巴西 | 380V or 220V | 127V or 220V | 多种并存 |
+
+### 1.3 中压（MV）电压等级对照
+
+| 国家/地区 | 城市配电 MV | 工业 MV | 备注 |
+|---|---|---|---|
+| 🇺🇸 美国 | 12.47kV, 13.2kV, **13.8kV** | 2.4kV, 4.16kV, 6.9kV | 13.8kV 数据中心常见 |
+| 🇨🇦 加拿大 | 25kV, 27.6kV | 4.16kV | 较高 |
+| 🇨🇳 中国 | 10kV, 35kV | 6kV, 10kV | GB 50053 |
+| 🇸🇦 沙特 | 13.8kV, 33kV | 13.8kV | 美式 |
+| 🇦🇪 UAE | 11kV, 33kV | 11kV | 英式 |
+| 🇮🇩 印尼 | 20kV | 6.6kV, 13.8kV | |
+| 🇮🇳 印度 | 11kV, 33kV | 6.6kV, 11kV | |
+| 🇪🇺 欧盟 | 10kV, 20kV, 30kV | 6kV, 10kV | |
+| 🇧🇷 巴西 | 13.8kV, 23kV | 6.6kV, 13.8kV | |
+
+### 1.4 标准体系大图
+
+```
+┌────────────────────────────────────────────────────────┐
+│ IEC 体系 (国际电工委员会)                                │
+│ 覆盖: 中国/欧洲/中东/东南亚/印度/非洲/拉美大部分          │
+│ 主要标准: IEC 61439, IEC 62271, IEC 60947, IEC 60076   │
+├────────────────────────────────────────────────────────┤
+│ ANSI/IEEE/NEMA/UL 体系 (北美)                            │
+│ 覆盖: 美国, 加拿大, 墨西哥, 部分加勒比/中南美            │
+│ 主要标准: UL 891, UL 1558, ANSI C37, IEEE C37, NEMA SG │
+├────────────────────────────────────────────────────────┤
+│ 国家特色标准                                            │
+│ 中国 GB, 日本 JIS, 韩国 KS, 印度 IS, 澳新 AS/NZS        │
+│ - 大多与 IEC 接近但有差异                                │
+└────────────────────────────────────────────────────────┘
+
+★ 关键认知:
+- IEC 与 ANSI 标准在大多数项目上不能直接互换
+- 美国/加拿大客户绝不接受"只有 IEC 认证"的产品
+- 部分客户接受 cTUVus 或 ETL 替代 UL (但少数)
+```
+
+---
+
+## 2. 美国市场详细规格 ★ 核心章节
+
+### 2.1 美国 AIDC 典型电力架构
+
+```
+公用事业接入 (Utility Feed)
+  ├─ 138kV / 115kV / 69kV (大型 hyperscale)
+  ├─ 34.5kV / 27.6kV / 25kV (中型园区)
+  └─ 13.8kV / 12.47kV (中小型 IDC)
+                 │
+                 ▼
+   ┌─────────────────────────────────┐
+   │ 客户主变电站 (Customer Substation) │
+   │ 中压: 13.8kV / 12.47kV            │
+   │ 设备: ANSI/IEEE C37 配电设备       │
+   └────────────┬────────────────────┘
+                │
+   ┌────────────┴────────────────────┐
+   │ 中压配电柜 (MV Switchgear)        │
+   │ - ANSI C37.20.2 metal-clad       │
+   │ - 5 / 15 / 27 / 38 kV class       │
+   │ - SF6 或真空断路器                │
+   └────────────┬────────────────────┘
+                │
+                ▼ Step-down Transformer
+   ┌─────────────────────────────────┐
+   │ 干式变压器 (Dry-Type Transformer)│
+   │ - 13.8kV / 480Y/277V               │
+   │ - NEMA TP-1 (≥99% 效率)            │
+   │ - 1500 - 2500 kVA 典型             │
+   └────────────┬────────────────────┘
+                │
+                ▼
+   ┌─────────────────────────────────┐
+   │ 主低压配电盘 (Main Switchboard)   │
+   │ - UL 891 listed                  │
+   │ - 480Y/277V                       │
+   │ - 4000A - 6000A typical          │
+   │ - 100kA / 65kA SCCR              │
+   └────────────┬────────────────────┘
+                │
+                ├──→ UPS (650-1200 kVA modules)
+                ├──→ STS (Static Transfer Switch)
+                │
+   ┌────────────┴────────────────────┐
+   │ Power Distribution Units (PDUs)   │
+   │ - 225 / 300 / 500 kVA            │
+   │ - Step from 480V to 415Y/240V     │
+   │   or stay at 480V (Open Compute) │
+   │ - 含变压器 + 监控                  │
+   └────────────┬────────────────────┘
+                │
+                ▼ Busway 母线槽
+   ┌─────────────────────────────────┐
+   │ Rack PDU (Server Cabinet) ★      │
+   │ - 30A / 50A / 60A circuits       │
+   │ - C13/C19 outlets                 │
+   │ - L21-30, L22-30, IEC plug forms │
+   │ - 单机柜 8 - 40 kW                 │
+   └─────────────────────────────────┘
+
+★ AIDC 新趋势 (GB200 时代):
+- 415Y/240V 配电 (取代 480V/277V, 减少变压, 提效率)
+- 48V DC bus (Open Compute)
+- 800V DC 探索中 (HVDC for AI)
+- 单机柜 80-120 kW
+```
+
+### 2.2 美国电压选择决策树
+
+```
+项目类型决策树:
+
+是否 hyperscale (单数据中心 ≥100MW)?
+  ├─ YES → 415Y/240V 或 480Y/277V 二选一
+  │       (Google/Meta 偏好 415V, Microsoft 偏好 480V)
+  └─ NO ↓
+  
+是否 Tier-2 IDC / Colocation (10-50MW)?
+  ├─ YES → 480Y/277V 标准
+  └─ NO ↓
+  
+是否中小工业自建 / 矿场?
+  └─ 480Y/277V 主流, 部分老厂仍用 208Y/120V
+
+DC 系统 (近 5 年新趋势):
+  ├─ 380V DC (HVDC) - 部分企业试点
+  ├─ 48V DC - Open Compute Rack
+  └─ -48V DC - 通信级 (永昌不涉及)
+```
+
+### 2.3 60Hz 设计的关键影响（vs 50Hz 中国国内产品）
+
+| 影响维度 | 50Hz (中国) | 60Hz (美国) | 永昌设计调整 |
+|---|---|---|---|
+| 变压器磁通密度 | B = V / (4.44 × N × f × A) → 较高 | B 较低 | **铁芯需重新设计**：减少 17% 铁芯截面或增加匝数 |
+| 变压器损耗 | 铁损正比 f^1.6 | 60Hz 铁损增加 ~30% | 需更好硅钢片 (HiB / 取向 Si-Steel) |
+| 电机/接触器 | 1500 rpm (2 极) / 3000 rpm (4 极) | 1800 / 3600 rpm | 接触器寿命略短 |
+| 断路器灭弧 | 50Hz 时灭弧时间 10ms | 60Hz 时 8.3ms | 真空/SF6 通常通用，空气式需重测 |
+| 电容器 | 容量 = C × V × 2πf | 60Hz 时容量 +20% | 无功补偿柜 KVAR 需重新计算 |
+| 谐波 | 5/7/11 次谐波 | 同 | 滤波器设计调整 |
+| 标识 | "50Hz" 铭牌 | "60Hz" 铭牌 ★必须 | 出厂前更换标牌 |
+
+**永昌实操**：所有出口美国/加拿大的产品需做"60Hz 版本工程变更包"，约 ¥30-60 万/产品系列研发投入。
+
+### 2.4 UL 认证体系详解
+
+#### 关键 UL 标准对照
+
+| UL 标准 | 全名 | 适用 | 永昌产品对应 |
+|---|---|---|---|
+| **UL 891** | Switchboards (Dead-Front) | LV 主低压盘 | GGD3 / GCS / YC-AI-04 |
+| **UL 1558** | Metal-Enclosed LV Power CB SG | LV 抽屉式 | YC-AI-04 高配版 |
+| **UL 67** | Panelboards | 配电箱 | PZ / XL |
+| **UL 489** | Molded Case Circuit Breakers | 塑壳断路器 | (元件级，外采品牌) |
+| **UL 1077** | Supplementary Protectors | 辅助保护 | (元件级) |
+| **UL 508A** | Industrial Control Panels | 工业控制柜 | MNS-E |
+| **UL 869A** | Service Equipment | 服务设备 | 部分配电箱 |
+| **UL 845** | MCC (Motor Control Centers) | 电机控制中心 | (永昌暂不做) |
+| **UL 857** | Busways | 母线槽 | YC-AI-06 ★ |
+| **UL 1063** | Machine-Tool Wires | 控制电缆 | (元件级) |
+| **UL 9540** | ESS (Energy Storage System) | 储能系统 | YC-AI-07 |
+| **UL 9540A** | ESS Thermal Runaway Test | 储能热失控 | YC-AI-07 (硬门槛) |
+
+#### UL Listed vs UL Recognized vs UL Classified
+
+```
+UL Listed (完整产品认证)
+  ├─ 标志: UL 圆圈+UL字母
+  ├─ 适用: 终端用户可直接使用的成品
+  ├─ 成本: 高 ($150K-300K + 年费)
+  ├─ 周期: 9-18 月
+  └─ 永昌不主推
+
+UL Recognized (元件级认证) ★ 永昌主推
+  ├─ 标志: 反向 UR (Recognized) 字母
+  ├─ 适用: 集成到他人产品中的元件
+  ├─ 成本: 低 ($30K-80K + 年费)
+  ├─ 周期: 4-8 月
+  ├─ 美国 OEM 用永昌 UR 元件做整机 UL Listing
+  └─ ✅ 永昌核心策略
+
+UL Classified
+  ├─ 标志: UL 字母 + "Classified"
+  ├─ 适用: 特定用途/特定属性
+  ├─ 较少见
+  └─ 永昌不涉及
+```
+
+#### UL 认证流程
+
+```
+T+0 月  → 选择适用 UL 标准 (e.g., UL 1558)
+T+1 月  → 与 UL 签约 (UL Inc. www.ul.com)
+T+2 月  → 工厂初次审核 (UL 派工程师到日照)
+T+3 月  → 样品送 UL 实验室 (西雅图 或 圣何塞)
+T+6 月  → 测试: 电气性能, 温升, 机械, 短路
+T+9 月  → 报告审核 + 文件审核
+T+10 月 → 工厂跟踪检查 (Follow-Up Service)
+T+11 月 → 取得 UL 证书
+T+12 月 → 后续年度: 工厂年度审核 + 测试更新
+
+费用结构:
+- 申请费: $5,000-10,000
+- 测试费: $50,000-150,000 (依产品)
+- 工厂审核: $5,000-10,000/年
+- Follow-Up: $10,000-30,000/年
+- 总计 (3 年): ¥150-300 万
+
+★ 美国第三方认证可选 (替代 UL):
+- ETL (Intertek): 与 UL 法律同等, 价格相近
+- CSA (加拿大标准协会): 加美互认 (cTUVus, cULus)
+- TUV Rheinland: ETL 子品牌
+- 永昌建议: UL 为主, 部分产品选 ETL 替代
+```
+
+### 2.5 NEMA vs IEC 外壳防护等级
+
+| NEMA | IEC IP | 描述 | 应用 |
+|---|---|---|---|
+| NEMA 1 | IP10 | 室内一般用途 | 标准室内 |
+| NEMA 2 | IP11 | 室内防滴漏 | 防垂直水滴 |
+| NEMA 3 | IP54 | 室外，防风雨/尘 | 标准室外 |
+| NEMA 3R | IP14 | 室外，防雨 | 户外简单 |
+| NEMA 3S | IP54 | 室外，防风雨+冰雪 | 寒冷地区 |
+| **NEMA 4** | IP66 | 室内/外，防水 | AIDC 户外 PDU |
+| **NEMA 4X** | IP66 | NEMA 4 + 防腐蚀 | 沿海/化工 |
+| NEMA 5 | IP52 | 防尘 | 室内多尘 |
+| NEMA 6 | IP67 | 短时浸水 | 特殊 |
+| NEMA 6P | IP68 | 长期浸水 | 极少 |
+| **NEMA 12** | IP52/65 | 工业用，防尘+轻微滴漏 | 工业最常用 |
+| NEMA 12K | IP52 | 工业 + 敲打孔 | 改造方便 |
+| NEMA 13 | IP54 | 工业 + 防油 | 油雾环境 |
+
+**永昌出口美国默认配置**：
+- AIDC 室内：**NEMA 12** (工业级，IP52 等效)
+- 户外 PDU：**NEMA 4 或 4X**
+- 室内一般：NEMA 1 (低成本，IP10)
+
+### 2.6 美国短路电流 (AIC / SCCR)
+
+美国客户最常问 "What's the AIC rating?" 或 "SCCR?"——这是关键。
+
+```
+术语区分:
+- AIC: Ampere Interrupting Capacity (断路器分断能力)
+- SCCR: Short Circuit Current Rating (整机短路耐受)
+- KAIC: kA AIC = 千安培分断能力
+
+NEC 110.9: 设备必须有不低于使用点可用故障电流的 AIC
+NEC 110.10: 设备必须能承受可用故障电流不被损坏
+
+美国 LV 主低压盘常见 SCCR:
+─────────────────────────────────────────
+22 kAIC  →  最低水平, 仅小型商业项目
+35 kAIC  →  中型项目
+**65 kAIC** →  AIDC 主流, 永昌主推
+**100 kAIC** →  大型 AIDC 入口柜
+200 kAIC →  超大型 (hyperscale), 较少
+─────────────────────────────────────────
+
+★ 重要差异 vs 中国 GB:
+- 中国: 用 Icw (短时耐受电流, 1s 或 0.4s)
+- 美国: 用 RMS Symmetrical SCCR
+- 数字上不等价! 65 kAIC ≠ 65 kA Icw
+- 转换需考虑功率因数 + X/R 比 + 峰值因数
+```
+
+**永昌出口美国短路水平产品配置**：
+
+| 产品 | 中国版 (Icw, 1s) | 美国版 (SCCR) | 实际产品 |
+|---|---|---|---|
+| GGD3 主柜 | 80 kA | 65 kA | YC-AI-04 |
+| GCS 馈电 | 50 kA | 50 kA | GCS-US |
+| 高密度主柜 | 100 kA | 100 kA | YC-AI-04-XHC |
+| 列头柜 | 50 kA | 65 kA | YC-AI-02 |
+| 母线槽 | 80 kA | 65 kA | YC-AI-06 |
+
+### 2.7 AWG 线规 vs mm² 对照表
+
+美国用 AWG（American Wire Gauge），中国/欧洲用 mm²。**报价时必须能在两者间互换**。
+
+```
+AWG    截面 (mm²)    安培容量 (75°C, NEC)
+─────────────────────────────────────
+14     2.08          15 A   (典型 15A 家用支路)
+12     3.31          20 A   (典型 20A 商用支路)
+10     5.26          30 A
+8      8.37          50 A
+6      13.3          65 A
+4      21.2          85 A
+3      26.7          100 A
+2      33.6          115 A
+1      42.4          130 A
+1/0    53.5          150 A
+2/0    67.4          175 A
+3/0    85.0          200 A
+4/0    107           230 A
+250 kcmil  127       255 A   (kcmil = 千圆密耳)
+350 kcmil  177       310 A
+500 kcmil  253       380 A
+600 kcmil  304       420 A
+750 kcmil  380       475 A
+1000 kcmil 507       545 A
+─────────────────────────────────────
+
+★ 注意:
+- NEC 表 310.16 给出详细载流量 (按温度类别)
+- 75°C 标记的导线常见 (THW, THWN)
+- 90°C 高温导线 (XHHW-2, USE-2) 载流量更高
+- 美国数据中心常用: THWN-2 或 XHHW-2
+```
+
+### 2.8 美国接地系统
+
+美国接地与中国/欧洲不同：
+
+```
+美国主流接地: TN-C-S 类似 (但术语不同)
+─────────────────────────────────────
+变压器中性点接地 → 服务进口 (Service Entrance) 处接地
+- 中性线 (Neutral, white)
+- 接地线 (Equipment Grounding Conductor, green)
+- 服务入口 (Main Bonding Jumper) 处 N 与 PE 共点
+- 服务下游 N 与 PE 分开 (类似 TN-S)
+
+美国不用术语:
+✗ TN-S, TN-C, TT, IT (这些是 IEC 术语)
+
+美国术语:
+✓ Solidly Grounded Wye (实接地星型, 等效 TN-S)
+✓ Resistance Grounded (电阻接地, 工业常用)
+✓ Ungrounded (不接地, 罕见，旧厂)
+✓ High-Resistance Grounded (高阻接地, IT 类系统)
+
+NEC 250 章详细规定接地
+
+★ 永昌产品对接美国接地:
+- 默认配置: Solidly Grounded Wye, 4-wire + Ground (4W+G)
+- 主接地端子: Main Bonding Jumper 位置
+- 绿/绿黄相间: 永远是接地 (不可用作其他)
+- 白色: 永远是中性 (不可用作其他相)
+- 黑/红/蓝: 三相 (与中国黄/绿/红 不同)
+```
+
+#### 美国 vs 中国 配色对比
+
+| 用途 | 中国 GB | 美国 NEC |
+|---|---|---|
+| L1 相线 | 黄 | 黑 (Black) |
+| L2 相线 | 绿 | 红 (Red) |
+| L3 相线 | 红 | 蓝 (Blue) |
+| 中性线 N | 蓝 | 白 (White) |
+| 保护接地 PE | 黄绿条纹 | 绿 (Green) 或 绿/黄条纹 |
+
+**永昌实操**：出口美国产品的内部布线**必须按 NEC 配色**——否则 UL 验厂直接不通过。
+
+### 2.9 美国 AIDC 客户技术规格清单（典型 RFQ 要点）
+
+```
+美国客户询盘时常列的技术要点:
+
+1. Frequency: 60 Hz ★
+2. Voltage: 480Y/277V (主流) 或 415Y/240V (新)
+3. AIC/SCCR: 65 kA / 100 kA / 200 kA
+4. Phase: 3-Phase, 4-Wire (3 phase + neutral) + Ground
+5. Standards Compliance: UL 891 (或 UL 1558), NEC 2023
+6. Enclosure: NEMA 12 (室内) 或 NEMA 3R (户外)
+7. Listing: UL Listed (整机) 或 UL Recognized (元件)
+8. Main Bus: 4000A / 5000A / 6000A
+9. Vertical Bus: 1200A / 1600A / 2000A
+10. Main Device: 
+    - LSIG breaker (Long-Short-Instantaneous-Ground)
+    - 100% rated
+    - Electronic trip unit
+11. Distribution Devices:
+    - 100A / 225A / 400A / 600A 等
+    - LSI 或 LSIG 跳脱
+12. Metering: 
+    - Power monitor (Schneider PM5000 等)
+    - SCADA via Modbus TCP / BACnet
+    - 谐波监测 (THD)
+13. Cable Entry: 
+    - Top entry / Bottom entry (specifie)
+    - Conduit hubs
+14. Surge Protection: TVSS / SPD per UL 1449
+15. Communication: SNMP, BACnet, Modbus
+16. Service Conditions:
+    - Ambient: 0-40°C 标准, AIDC 内 21-27°C
+    - Altitude: <2000m (常规)
+    - Humidity: <95% non-condensing
+17. Warranty: 通常要求 2 年 或 5 年
+18. Lead Time: 8-12 weeks typical
+19. Color: ANSI 49 light gray (美国主流) 或 RAL 7035
+20. Conformance: 
+    - NEC 2023 (or older edition specified)
+    - IEEE C57.12.28 (变压器外壳)
+    - ASTM A123 (镀锌)
+    - OSHA compliance (劳工安全)
+```
+
+### 2.10 美国 AIDC 巨头的内部规格偏好
+
+```
+🏢 Microsoft Azure
+- 偏好 480Y/277V 配电
+- Generac 应急柴油机 (UL 2200)
+- Schneider / Vertiv UPS
+- 标准化项目执行 (Speed-to-Market)
+
+🏢 Google
+- 415Y/240V 配电 (一些数据中心)
+- 自研 PDU (Open Power for Google)
+- 48V DC rack (Open Compute)
+- 强调能效 (PUE < 1.10)
+
+🏢 Meta
+- Open Compute Project (OCP)
+- 48V DC rack, 21" 宽机柜
+- 跨地理冗余
+- 倾向第三方设备 (公开规格)
+
+🏢 AWS
+- 设计精简化, 标准化
+- 480V/277V 主流
+- 自有应急电源系统
+- 三方设备依赖度高
+
+🏢 Oracle Cloud
+- 类似 AWS, 480V/277V
+- 数据中心规模相对小
+
+🏢 xAI (Memphis, etc.)
+- Tesla 工业地块改造
+- 直接 ~150 MW 接入
+- 加密矿场基础上升级
+- 价格敏感, 速度第一
+
+🏢 CoreWeave / Lambda / Crusoe (Tier-2 GPU 云)
+- 480V 标准
+- 价格 + 速度敏感
+- 接受中国供应链 (永昌主目标!) ★
+
+🏢 加密矿场 (Texas/West Virginia)
+- 经常 13.8kV 直接降压到 480V
+- 不需要 UPS (允许中断)
+- 极度价格敏感
+- 永昌切入点 ★ (UL Recognized 元件即可)
+```
+
+### 2.11 NEC (美国国家电气规范) 关键章节
+
+```
+NEC 永昌产品涉及的关键章节:
+
+Article 110  - General Requirements
+  ├ 110.9 设备 SCCR 必须 ≥ 可用故障电流
+  ├ 110.10 设备必须能承受故障电流
+  ├ 110.14 端子额定温度
+  └ 110.26 工作空间要求
+
+Article 240 - Overcurrent Protection
+  └ 断路器/熔断器选型
+
+Article 250 - Grounding and Bonding ★ 关键
+  ├ 250.4 接地目的
+  ├ 250.24 服务接地
+  ├ 250.30 分离系统接地
+  ├ 250.66 接地导体规格
+  └ 250.122 设备接地导体规格
+
+Article 312 - Cabinets, Cutout Boxes, and Meter Sockets
+
+Article 408 - Switchboards, Switchgear, Panelboards
+  ├ 408.4 标记
+  ├ 408.36 中性线规
+  └ 408.51 SCCR 标识
+
+Article 450 - Transformers
+  └ 干变安装规则
+
+Article 645 - Information Technology Equipment ★ AIDC 关键
+  └ 数据中心专用规则
+
+Article 700 - Emergency Systems
+Article 701 - Legally Required Standby Systems
+Article 702 - Optional Standby Systems
+  └ UPS / 应急电源
+
+Article 705 - Interconnected Electric Power Production Sources
+  └ 储能/光伏并网
+
+NEC 版本节奏:
+- 每 3 年更新 (NEC 2020, 2023, 2026)
+- 各州采用进度不一 (有些州还在 NEC 2017)
+- 永昌出口产品按 NEC 2023 设计
+```
+
+### 2.12 美国数据中心标准规格清单
+
+```
+TIA-942 (Telecommunications Infrastructure Standard for Data Centers)
+  ├ Tier I:   单路径, 99.671% 可用 (28.8 小时/年停机)
+  ├ Tier II:  N+1 冗余, 99.741% (22 小时/年)
+  ├ Tier III: 并发可维护, 99.982% (1.6 小时/年)
+  └ Tier IV:  容错, 99.995% (0.5 小时/年) ★ 高端
+
+ANSI/BICSI 002 (Data Center Design Best Practices)
+
+ASHRAE TC 9.9 (数据中心热环境)
+  ├ A1 - 15-32°C, 20-80% RH
+  ├ A2 - 10-35°C, 20-80% RH ★ 主流
+  ├ A3 - 5-40°C, 8-85% RH
+  └ A4 - 5-45°C, 8-90% RH (热带激进)
+
+Open Compute Project (OCP)
+  - 21" 宽机柜
+  - 48V DC bus
+  - 共享电源架构
+
+Uptime Institute Tier Classification
+  - 与 TIA-942 平行, 商业级认证
+
+NFPA 75 (Standard for Fire Protection of IT Equipment)
+NFPA 76 (Standard for Fire Protection of Telecom Facilities)
+```
+
+---
+
+## 3. 中东 / GCC 市场规格
+
+### 3.1 沙特阿拉伯特殊性
+
+```
+电压: 380/220V (50% 地区) 或 230/400V
+频率: 60 Hz (大部分) ★ 特殊!
+        ├ Saudi Electricity Co (东部省) 部分 50Hz
+        └ SEC 西部+中部+南部 60Hz
+
+为什么沙特 60Hz?
+- 历史: 美国援建 (Aramco 时代)
+- 与欧洲电网不互联
+
+★ 报价沙特项目必须明确频率, 默认 60Hz
+★ 50Hz 项目通常是新工业园区, 减少
+```
+
+### 3.2 沙特 SASO 认证关键要求
+
+```
+SASO (Saudi Standards, Metrology and Quality Org)
+- SASO IEC 61439 (低压成套, 强制)
+- SASO IEC 62271 (中压, 强制)
+- SASO 2870 (能效, 部分产品)
+
+SABER 平台 (出口前必备):
+- 沙特海关清关必需
+- 产品需先在 SABER 注册
+- 选择 SASO 认可的实验室测试
+- 颁发产品 Certificate of Conformity (CoC)
+- 颁发装运 Shipment Certificate of Conformity (SCoC)
+
+费用:
+- 产品 CoC: $300-800/产品
+- SCoC: $250-500/装运 (每批)
+- 测试报告 (一次性): $5,000-15,000/产品
+
+替代/补充:
+- G-Mark (GCC 通用): 6 国互认 (沙/UAE/巴林/科威特/阿曼/卡塔尔)
+- SASO 与 G-Mark 互认
+```
+
+### 3.3 沙特/UAE 客户技术 RFQ 典型要求
+
+```
+Voltage: 380V (大多) 或 415/240V
+Frequency: 60 Hz (沙特) / 50 Hz (UAE)
+Standards: IEC 61439 (强制) + SASO/SABER + G-Mark
+Enclosure: IP55 (室内) / IP66 (室外) - 沙漠尘+热
+Ambient: 50°C 持续 (沙漠) ★ 与中国 40°C 不同
+Solar Radiation: 1200 W/m² (户外柜需双层壳)
+Humidity: 80% RH max (沿海)
+Cable Entry: Bottom entry (沙特常见)
+Color: RAL 7032 (沙漠米色) - 反射太阳
+Bus Bar: Tinned Copper (耐腐蚀)
+Compartmentation: Form 3b / 4a / 4b
+Service Continuity: PI = 234 / 235
+Communication: Modbus TCP + IEC 61850
+Labels: Arabic + English (双语) ★
+```
+
+---
+
+## 4. 东南亚市场规格
+
+### 4.1 印尼 / 越南 / 马来西亚 / 泰国 / 菲律宾
+
+```
+共性 (除菲律宾):
+- 50 Hz
+- 230/400V (印/泰/马) 或 220/380V (越南类似中国)
+- IEC 标准为主
+
+特殊:
+🇮🇩 印尼: 高湿 + 盐雾 (海岛), IP55+ 推荐
+🇻🇳 越南: 多雷电 (雷击防护), 加 SPD
+🇲🇾 马来: 较好, 接近新加坡标准
+🇹🇭 泰国: 多雨季, IP54 室内
+🇵🇭 菲律宾: ★ 230V, 60 Hz (与美国一样!)
+```
+
+### 4.2 东南亚客户技术 RFQ 典型要求
+
+```
+Voltage: 400/230V (50Hz) 或 220/380V (越南)
+Frequency: 50 Hz (除菲律宾 60Hz)
+Standards: IEC 61439 + SNI (印) / SIRIM (马) / TIS (泰)
+Enclosure: IP55 (印尼海岛) / IP54 (其他)
+Ambient: 40°C 持续 (热带) + 95% RH
+Special: 防霉菌喷涂 / 防白蚁 (印尼/菲)
+Earthquake: 9 度抗震 (印/菲)
+Cable Entry: Bottom (主流)
+Color: RAL 7035 (亮灰) 或 RAL 5012 (印尼电网偏蓝)
+```
+
+---
+
+## 5. 印度市场规格
+
+### 5.1 印度特殊性
+
+```
+电压: 415/240V (中压 11kV, 33kV)
+频率: 50 Hz
+标准: IS (Indian Standards) - 与 IEC 接近但有差异
+强制认证: BIS (Bureau of Indian Standards)
+反倾销: 中国低压成套有持续反倾销税 (10-30%)
+
+设计调整:
+- 50°C 高温环境 (北部夏季)
+- 高湿度
+- 颜色: 蓝色铜排标识 (印度常规)
+- 文档: 英文 + 主要印地语 (部分)
+
+★ 印度成本压力大, 永昌应低价位产品为主
+```
+
+---
+
+## 6. 欧盟规格（参考，永昌不直进）
+
+```
+电压: 400/230V
+频率: 50 Hz
+认证: CE Marking (LVD 2014/35/EU + EMC 2014/30/EU)
+标准: EN 61439 (= IEC 61439, 几乎相同)
+环保: RoHS + REACH 强制
+碳: CBAM 申报 (2026 H1 开始)
+
+★ 永昌通过摩洛哥代理或土耳其转手做欧盟订单
+★ 不直接做欧盟客户
+```
+
+---
+
+## 7. 永昌产品出口配置矩阵
+
+### 7.1 标准配置 × 区域 多维表
+
+| 产品 \ 区域 | 中国默认 | 美国 (60Hz) | 中东 (沙/UAE) | 东南亚 (热带) | 印度 |
+|---|---|---|---|---|---|
+| **额定电压** | 380V | 480V/277V | 380/220V | 400/230V | 415/240V |
+| **频率** | 50 Hz | 60 Hz | 60Hz (沙) / 50Hz (UAE) | 50 Hz | 50 Hz |
+| **环境温度** | 40°C | 40°C | 50°C ★ | 40°C + 95%RH | 50°C |
+| **防护等级** | IP30/41 | NEMA 12 | IP55 | IP55 | IP41/52 |
+| **短路水平** | Icw 65 kA | SCCR 65 kA | 50 kA | 50 kA | 50 kA |
+| **主标准** | GB 7251 | UL 891 + NEC | IEC 61439 + SASO | IEC 61439 + SNI | IEC 61439 + IS |
+| **外壳颜色** | RAL 7032 | ANSI 49 light gray | RAL 7032 (沙漠米) | RAL 7035 | RAL 7035 |
+| **铜排** | 标准 Cu | Tinned Cu | Tinned Cu ★ | 标准 Cu | 标准 Cu |
+| **配色** | 黄绿红 | 黑红蓝 ★ | 棕黑灰 (IEC) | 棕黑灰 | 红黄蓝 |
+| **接线规格** | mm² | AWG ★ | mm² | mm² | mm² |
+| **铭牌语言** | 中文 | English | Arabic + English | Local + English | English |
+| **特殊处理** | — | NEC 接地 | 沙尘过滤 | 防霉菌 | 防雷击 |
+
+### 7.2 Hero 产品的"出口产品代号"
+
+为方便外贸销售，永昌内部建议命名：
+
+| 通用代号 | 中国版 | 美国版 | 中东版 | 东南亚版 | 印度版 |
+|---|---|---|---|---|---|
+| YC-AI-04 主柜 | YC-AI-04-CN | YC-AI-04-US | YC-AI-04-MEA | YC-AI-04-SEA | YC-AI-04-IN |
+| YC-AI-02 列头柜 | YC-AI-02-CN | YC-AI-02-US | YC-AI-02-MEA | YC-AI-02-SEA | YC-AI-02-IN |
+| YC-AI-06 母线槽 | YC-AI-06-CN | YC-AI-06-US | YC-AI-06-MEA | YC-AI-06-SEA | YC-AI-06-IN |
+| GGD3 | GGD3 | GGD3-US-UL | GGD3-MEA | GGD3-SEA | GGD3-IN |
+| KYN28 | KYN28-12 | KYN28-15.5 (15kV) | KYN28-12-SASO | KYN28-12 | KYN28-12 |
+
+---
+
+## 8. 关键标准对照表
+
+### 8.1 LV 成套设备标准对照
+
+| 维度 | IEC 61439 | UL 891 / UL 1558 | GB 7251 |
+|---|---|---|---|
+| 命名 | LV Switchgear and Controlgear Assemblies | Switchboards / LV Power CB SG | 低压成套开关设备 |
+| 电压上限 | 1000V AC | 600V AC (typical 480V) | 1000V AC |
+| 短路标识 | Icw (kA, 时间) | SCCR (kA, RMS Symm) | Icw |
+| 内部分隔 | Form 1/2/3/4 (a/b) | 无 Form 概念, 不同思路 | 同 IEC |
+| 防护等级 | IP code (IP00-IP66) | NEMA Type 1-13 | IP code |
+| 温升验证 | 三种方法 (a/b/c) | UL 类似 | 同 IEC |
+| 介电试验 | AC 工频 | DC 高压 (有时) | 同 IEC |
+| 操作试验 | 200 次/单元 | 50/250 次 | 同 IEC |
+| 接地连续性 | <100 mΩ | 类似 | 同 |
+| 客户兼容性 | 全球 IEC 国家 | 仅北美 | 仅中国 (但出口转 IEC) |
+
+### 8.2 MV 开关柜标准对照
+
+| 维度 | IEC 62271-200 | ANSI C37.20.2 / IEEE C37 | GB 3906 |
+|---|---|---|---|
+| 命名 | MV Switchgear, Metal Enclosed | Metal-Clad Switchgear | 交流金属封闭开关设备 |
+| 电压范围 | 1-52 kV | 4.76-38 kV | 3.6-40.5 kV |
+| 隔间分类 | LSC1 / LSC2A / LSC2B | 类似 (Type 2) | LSC |
+| 内部电弧 | IAC AFL/AFLR/AFR | (类似但代号不同) | IAC |
+| 测试系列 | TRV 试验 (T100s 等) | C0/M/CO 标识 | 同 IEC |
+| 电压等级 | 12 kV / 24 kV / 36 kV | 5 kV / 15 kV / 27 kV / 38 kV | 12 kV / 24 kV / 40.5 kV |
+
+### 8.3 干变标准对照
+
+| 维度 | IEC 60076 | ANSI / IEEE C57 | GB 1094 |
+|---|---|---|---|
+| 命名 | Power Transformers | Power Transformers | 电力变压器 |
+| 容量分级 | 标准容量 | 类似 + NEMA TP-1 效率 | 同 IEC |
+| 效率最低 | (无强制最低) | NEMA TP-1: ≥99% @ ≥75kVA | GB 20052 (类似 NEMA) |
+| 联结组 | Dyn11, Yyn0 等 | DAB1 (相同 vector group) | 同 IEC |
+| 噪音 | dB(A) per IEC 60076-10 | NEMA TR-1 | 同 |
+
+---
+
+## 9. 美国 AIDC 项目典型规格 Deep Dive
+
+### 9.1 一个 10MW Tier-3 IDC 的电力规格清单
+
+```
+项目假设:
+- 选址: 弗吉尼亚州 Ashburn (Data Center Alley)
+- 规模: 10 MW IT 负载 (总 14 MW 含 cooling)
+- Tier: Tier III (TIA-942)
+- 主营业务: Tier-2 GPU 云
+
+主要设备 BOM (永昌可参与黄色高亮的):
+
+★ Utility Service:
+- 34.5 kV 双回路引入 (utility provided)
+
+  Medium Voltage Switchgear:
+  - ANSI C37.20.2 metal-clad
+  - 34.5 kV class
+  - 1200 A bus
+  - 25 kA interrupting (NEC required)
+  - 永昌不参与 (上规格)
+
+★ Transformers (Dry-Type):
+- 34.5 kV → 480Y/277V
+- 2000 kVA × 4 units (含 N+1 备用)
+- NEMA TP-1 efficiency
+- 永昌可参与 (与外采变压器合作)
+
+★ Main Switchboards (UL 891 / 1558):
+- 480Y/277V
+- 4000 A bus
+- 65 kAIC SCCR
+- 4 units (A/B/C/D 冗余)
+- ◯ 永昌 YC-AI-04-US ★ 主战场
+
+★ Standby Generators:
+- 2.5 MW × 3 (含 N+1)
+- 480V/277V
+- 永昌不参与
+
+★ Automatic Transfer Switches (ATS):
+- 4000 A × 4
+- UL 1008
+- 永昌部分参与 (YC-AI-05 升级版)
+
+★ UPS Systems:
+- 1000 kVA × 4 modules
+- 480V input / 480V output
+- N+1 redundancy
+- 永昌不参与 (外采+集成)
+
+★ PDUs (Power Distribution Units):
+- 300 kVA × 30 units
+- 480V → 415Y/240V (新趋势)
+- ◯ 永昌可参与
+
+★ Busway:
+- 1200-2500 A
+- UL 857
+- ◯ 永昌 YC-AI-06-US ★ 主战场
+
+★ Rack PDUs:
+- 各种规格
+- 永昌暂不做
+
+★ Static Transfer Switches (STS):
+- 1200 A × 8
+- 480V
+- ◯ 永昌 YC-AI-05-US ★ 主战场
+
+总项目电气设备价值: ~$35 M
+永昌可参与部分: ~$8-12 M
+永昌目标份额: 5-15% (~$1-2 M 可获取)
+```
+
+### 9.2 此项目的"美国客户报价示例"
+
+```
+RFQ: Main Switchboard 4000A / 480V / 65 kAIC × 4 units
+─────────────────────────────────────────────────────
+项目: 弗州 Tier-3 IDC, 10 MW
+项目方: Tier-2 IDC operator (假设 CoreWeave 类似客户)
+中间商: 美国华人电气贸易商 (Houston-based)
+交付期: 16 周 (8 周生产 + 4-6 周海运 + 2 周清关)
+
+永昌报价 (FOB Qingdao):
+─────────────────────────────────────────────────────
+基础设备 (单套):
+  - 主柜+馈电柜+控制柜 (4 cabinets)
+  - Schneider NSX/NW 主开关
+  - UL Recognized 母排+绝缘件
+  - NEMA 12 enclosure
+  - ANSI 49 light gray
+  - NEC 配色, AWG 接线
+  - 60 Hz design
+  - Modbus TCP monitoring
+  
+  FOB Qingdao 单价: US$ 38,000/套
+  4 套总价: US$ 152,000
+  
+关税链条 (美国进口商承担, 但谈判中体现):
+  + 海运 4 套 (40HC × 2): + US$ 5,000
+  + 海保 0.3%: + US$ 450
+  CIF Long Beach: US$ 157,450
+  + Section 301 25%: + US$ 39,363
+  + MFN 2.7%: + US$ 4,251
+  + MPF + 其他费用: + US$ 600
+  落地总成本: US$ 201,664
+  
+  中间贸易商加价 25%: US$ 50,416
+  美国终端售价: US$ 252,080
+  
+  对比 Eaton 4000A 同类: US$ 320,000-380,000
+  永昌价格优势: 20-30%
+  
+永昌净毛利 (单套 US$ 38K, COGS 假设 ¥210K):
+  毛利率: 38,000 × 7 = ¥266,000 - ¥210,000 = ¥56,000 (21%)
+```
+
+---
+
+## 10. 国内 GB → 美国 UL 工程变更清单
+
+### 10.1 永昌产品出口美国的设计变更项
+
+```
+变更类型 1: 频率 50Hz → 60Hz
+─────────────────────────────────────────────
+影响产品: 含变压器/电容/电机的所有产品
+变更项:
+  ✓ 变压器铁芯+绕组重新设计
+  ✓ 电容器容量重算 (KVAR 不同)
+  ✓ 接触器更换 60Hz 版本 (Schneider/ABB 都有)
+  ✓ 时间继电器调整
+  ✓ 铭牌频率标识
+工程量: 中
+费用 (单产品系列): ¥30-60 万
+
+变更类型 2: 电压 380V → 480Y/277V
+─────────────────────────────────────────────
+影响产品: 主低压柜系列
+变更项:
+  ✓ 绝缘等级保留 (1000V 已够)
+  ✓ 元件选 480V 版本 (Schneider NSX 全系列)
+  ✓ 母排截面调整 (P=√3·V·I·cosφ, 高压低流)
+  ✓ 控制变压器 480/120V
+工程量: 小-中
+费用: ¥15-30 万
+
+变更类型 3: 标准 GB 7251 → UL 891 (元件级 UR)
+─────────────────────────────────────────────
+变更项:
+  ✓ 关键元件改用 UL Recognized 供应商
+  ✓ 母排 UL Recognized (永昌可申请)
+  ✓ 绝缘件 UL 94 V-0 (阻燃)
+  ✓ 内部布线 UL Listed (THWN-2)
+  ✓ 接地端子按 UL 要求
+  ✓ 短路 SCCR 标识
+  ✓ NEC 配色 (黑/红/蓝/白/绿)
+  ✓ AWG 标识附 mm² 转换
+工程量: 中-大
+费用: ¥40-80 万
+
+变更类型 4: 外壳 GB → NEMA 12 / NEMA 3R
+─────────────────────────────────────────────
+变更项:
+  ✓ 防尘条 / 密封圈升级
+  ✓ 户外型加加热器 (防凝露)
+  ✓ ANSI 49 颜色喷涂
+工程量: 小
+费用: ¥10-20 万
+
+变更类型 5: 文档+标识 中文 → English
+─────────────────────────────────────────────
+变更项:
+  ✓ 铭牌 (永昌 + UL 信息 + NEC 标识)
+  ✓ Wiring diagram (英文)
+  ✓ Operation Manual (英文, 100+ pages)
+  ✓ Maintenance Manual (英文)
+  ✓ Type Test Reports (英文版)
+工程量: 中 (主要文档工作)
+费用: ¥10-15 万 (含专业翻译)
+```
+
+**全部变更累计**：单产品系列改造投入 **¥100-200 万**（不含 UL 认证费）。
+
+### 10.2 变更进度建议
+
+```
+首批产品 (优先级 P0 - 2026 Q4 启动):
+  - YC-AI-06 母线槽 (最易, 已计划)
+  - GGD3-US 主低压柜 (核心)
+  - YC-AI-04-US 升级主柜
+预计 2027 Q3 出第一批美国版样机
+
+第二批 (P1 - 2027 Q2 启动):
+  - YC-AI-02-US 列头柜
+  - YC-AI-05-US STS
+预计 2028 Q1 完成
+
+第三批 (P2 - 2027 H2 启动):
+  - GCS-US 抽屉柜
+  - PZ-US 配电箱
+预计 2028 Q3 完成
+
+★ 不出美国版 (短期):
+  - YC-AI-01 液冷柜 (太复杂)
+  - YC-AI-03 eHouse (整机 UL 891 成本太高)
+  - YC-AI-07 储能柜 (UL 9540A 门槛高)
+```
+
+---
+
+## 11. 单位换算与速查表
+
+### 11.1 常用单位换算
+
+```
+长度:
+  1 inch (in)  = 25.4 mm
+  1 foot (ft)  = 0.3048 m = 12 inch
+  1 mile       = 1.6093 km
+
+面积/截面:
+  1 sq.in.     = 645.16 mm²
+  1 kcmil      = 0.5067 mm² (千圆密耳)
+  
+电流密度:
+  美国: A/in²    中国: A/mm²
+  1 A/mm² ≈ 645 A/in²
+  
+压力:
+  1 psi        = 6.895 kPa
+  1 bar        = 14.5 psi
+  
+温度:
+  °F = °C × 1.8 + 32
+  100°C = 212°F
+  
+重量:
+  1 lb         = 0.4536 kg
+  1 short ton  = 907.18 kg (美国吨, 不同于公制吨)
+  
+能源:
+  1 BTU        = 1.055 kJ
+  1 BTU/hr     = 0.293 W
+  1 ton refrigeration = 3.517 kW
+```
+
+### 11.2 AWG ↔ mm² 完整对照
+
+```
+AWG    mm²       Amp@75°C    典型用途
+─────────────────────────────────────
+22     0.33      —           信号
+20     0.52      —           信号/控制
+18     0.82      —           控制
+16     1.31      —           控制
+14     2.08      15 A        15A 支路
+12     3.31      20 A        20A 支路 ★
+10     5.26      30 A        30A 支路
+8      8.37      50 A        50A 大型负载
+6      13.3      65 A        65A
+4      21.2      85 A        100A 主线 ★
+3      26.7      100 A       
+2      33.6      115 A       
+1      42.4      130 A       
+1/0    53.5      150 A       
+2/0    67.4      175 A       200A 主线
+3/0    85.0      200 A       
+4/0    107       230 A       250A 主线
+250 kcmil 127    255 A       
+300 kcmil 152    285 A       
+350 kcmil 177    310 A       
+400 kcmil 203    335 A       
+500 kcmil 253    380 A       400A 主线
+600 kcmil 304    420 A       
+700 kcmil 355    460 A       
+750 kcmil 380    475 A       
+1000 kcmil 507   545 A       600A 主线
+1250 kcmil 633   590 A       
+1500 kcmil 760   625 A       
+1750 kcmil 887   650 A       
+2000 kcmil 1013  665 A       
+─────────────────────────────────────
+注: 实际选型需按 NEC 310.16 + 修正系数 (温度/铺设方式)
+```
+
+### 11.3 短路水平转换 (粗略)
+
+```
+SCCR 概念 (美国): RMS Symmetrical kA, 标称
+Icu 概念 (IEC):   Ultimate Breaking Capacity
+Icw 概念 (IEC):   Short-time Withstand Current (1s / 3s)
+
+近似关系 (假设 X/R=15):
+─────────────────────────────────────────
+美国 65 kAIC  ≈  IEC Icu 50 kA  ≈  Icw 35 kA @ 1s
+美国 100 kAIC ≈  Icu 80 kA      ≈  Icw 50 kA
+美国 200 kAIC ≈  Icu 150 kA     ≈  Icw 80 kA
+
+★ 实际转换需通过严格的 IEEE C37 vs IEC 60947 测试方法换算
+★ 不要简单互换报价数字
+```
+
+### 11.4 常用 HS 编码（出口美国）
+
+```
+HS 编码     产品                       MFN  Section 301  总关税
+─────────────────────────────────────────────────────────────
+8537.10.91 LV 电气控制柜 ≤1000V         2.7%    25%      27.7%
+8537.20.00 MV 电气控制柜 >1000V         2.7%    25%      27.7%
+8538.90.81 LV/MV 柜的零部件             3.5%    25%      28.5%
+8544.49    其他绝缘电缆 (含母线槽)      5.3%    25%      30.3%
+8536.50    其他开关 (含 STS)            2.7%    25%      27.7%
+8504.31    干式变压器 ≤1 kVA            6.6%    25%      31.6%
+8504.32    干式 1-16 kVA                3.0%    25%      28.0%
+8504.33    干式 16-500 kVA              2.4%    25%      27.4%
+8504.34    干式 >500 kVA                1.6%    25%      26.6%
+8504.21    油浸 ≤650 kVA                0%      25%      25%
+8507.60    锂离子电池                   3.4%    25%      28.4%
+─────────────────────────────────────────────────────────────
+
+★ 重要提示:
+- Section 301 关税持续, 未来可能升级 (Trump 2.0)
+- 部分品类已有 Section 232 (钢/铝) 叠加, 总关税可超 50%
+- 永昌应跟踪 USTR 公告
+```
+
+---
+
+## 12. 附录：实操参考
+
+### 12.1 美国市场技术文档模板
+
+永昌提供给美国客户的"Technical Submittal Package"应包含：
+
+```
+1. Cover Letter (含项目信息+合同号)
+2. Compliance Statement (符合 UL/NEC/ANSI 声明)
+3. General Arrangement Drawing (英尺标注 + 公制)
+4. Single-Line Diagram (单线图, ANSI 符号)
+5. Front View / Rear View / Side View
+6. Bill of Materials (BOM, 含 UL 元件编号)
+7. Nameplate Layout
+8. Test Report Summary
+9. Operating & Maintenance Manual (英文)
+10. Spare Parts List
+11. Recommended Spare Parts (含 5年备件清单)
+12. UL Certificate Copy
+13. Type Test Reports
+14. Calculation Sheets (Bus heating, Short circuit)
+15. Compliance Certificates Matrix (NEC, NEMA, ASTM, etc.)
+```
+
+### 12.2 美国客户报价 RFQ 响应模板
+
+```
+Subject: Proposal — [Project Name] — Reference [RFQ#]
+
+Dear [Buyer Name],
+
+YongChang Power is pleased to provide the following proposal
+for the subject project:
+
+1. EXECUTIVE SUMMARY
+   - Equipment: 4× Main Switchboards, 480Y/277V, 4000A, 65 kAIC
+   - Standards: UL 891, NEC 2023, ANSI C37
+   - Delivery: 8 weeks ex-factory + 4-6 weeks transit
+
+2. TECHNICAL SPECIFICATION
+   [Detailed specification matching RFQ requirements]
+   
+3. COMMERCIAL TERMS
+   - Pricing: FOB Qingdao, China
+   - Currency: USD
+   - Validity: 30 days
+   - Payment: 30% T/T + 70% LC at sight
+   - Warranty: 12 months from B/L date
+   
+4. EXCEPTIONS / CLARIFICATIONS
+   [Any deviations from RFQ]
+   
+5. COMPANY CREDENTIALS
+   [Brief intro + UL Recognition list + Past projects]
+   
+6. NEXT STEPS
+   We propose a technical clarification call within 1 week.
+   
+Best regards,
+[Sales Engineer Name]
+YongChang Power
+```
+
+### 12.3 关键标准索引
+
+```
+查询渠道:
+- UL: www.ul.com
+- NEMA: www.nema.org
+- ANSI: www.ansi.org
+- IEEE: standards.ieee.org
+- NFPA: www.nfpa.org (NEC)
+- IEC: www.iec.ch
+- CSA: www.csagroup.org
+- GB 标准: www.sac.gov.cn
+
+订阅建议:
+- UL Daily News (永昌应订阅)
+- NEC Code Notes (年度版)
+- IEC News (订阅)
+```
+
+### 12.4 必备工程师参考书
+
+```
+1. NFPA 70 (NEC 2023) - 美国国家电气规范 必备
+2. IEEE Std C37.20.2 - MV Metal-Clad Switchgear
+3. UL 891 Standard for Switchboards
+4. NEMA SG 3 - Switchboards (NEMA Standard)
+5. IEC 61439-1:2020 + IEC 61439-2:2020
+6. IEEE Std 141 (Red Book) - Industrial/Commercial Power Distribution
+7. IEEE Std 142 (Green Book) - Grounding of Industrial/Commercial
+8. IEEE Std 1100 (Emerald Book) - Powering and Grounding Electronic Equipment
+9. ASHRAE Handbook - Data Center Thermal Management
+
+永昌图书馆建议采购全套 (~¥5-8 万 一次性)
+```
+
+---
+
+## 13. 一图概括
+
+```
+╔══════════════════════════════════════════════════════════════╗
+║     永昌电力 · 海外规格手册 一图概览                            ║
+╠══════════════════════════════════════════════════════════════╣
+║                                                              ║
+║  美国 (60Hz + UL + NEC + NEMA):                              ║
+║    电压: 480Y/277V (AIDC 主流)  / 415V (新趋势)               ║
+║    短路: SCCR 65/100 kAIC                                    ║
+║    认证: UL Recognized (元件) + ETL 备选                      ║
+║    线规: AWG (12/10/8/6/4/0)                                  ║
+║    配色: 黑红蓝 (相) / 白 (中) / 绿 (地)                       ║
+║    外壳: NEMA 12 (室内) / NEMA 3R (户外)                       ║
+║                                                              ║
+║  中东 (沙特 60Hz / UAE 50Hz):                                 ║
+║    电压: 380/220V                                             ║
+║    认证: SASO + SABER + G-Mark                                ║
+║    环境: 50°C 沙漠强化                                        ║
+║                                                              ║
+║  东南亚 (50Hz, 菲 60Hz):                                      ║
+║    电压: 400/230V                                             ║
+║    认证: SNI/SIRIM/TIS + IEC                                  ║
+║    环境: 热带防霉菌+盐雾                                       ║
+║                                                              ║
+║  印度 (50Hz):                                                 ║
+║    电压: 415/240V                                             ║
+║    认证: BIS + IS                                             ║
+║    注意: 反倾销税 10-30%                                       ║
+║                                                              ║
+║  欧盟 (参考, 不直进):                                          ║
+║    电压: 400/230V                                             ║
+║    认证: CE + EN 61439                                        ║
+║                                                              ║
+║  永昌投入:                                                     ║
+║    单产品系列出口改造 ≈ ¥100-200 万                            ║
+║    UL Recognized 元件认证 ≈ ¥50 万                            ║
+║    SASO + SNI 等区域认证 ≈ ¥30-50 万/国                       ║
+║                                                              ║
+╚══════════════════════════════════════════════════════════════╝
+```
+
+---
+
+> **— 海外市场技术规格手册 全文完 —**
+>
+> **使用建议**：
+> ① 外贸销售首次接触客户时, 用本手册秒回技术问题
+> ② 报价前对照"出口配置矩阵"明确产品版本
+> ③ 工程团队改造产品时, 用"设计变更清单"作 checklist
+> ④ 投标响应时, 引用本手册中的标准索引
+> ⑤ 每年更新一次（标准/关税/认证有变化）
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>

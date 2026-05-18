@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{REPORT_TITLE}} · 永昌电力</title>
+<meta name="description" content="永昌电力 AI 基础设施电力解决方案战略系列报告">
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="index.html">
+      <div class="logo">YC</div>
+      <div class="name">永昌电力 <small>AI-Power Strategy</small></div>
+    </a>
+    <div class="nav-links">
+      <a class="nav-link {{ACTIVE_strategy}}" href="strategy.html">战略报告</a>
+      <a class="nav-link {{ACTIVE_export}}" href="export.html">外贸打法</a>
+      <a class="nav-link {{ACTIVE_specs}}" href="specs.html">海外规格</a>
+      <a class="nav-link {{ACTIVE_overseas}}" href="overseas.html">出海深度</a>
+      <a class="nav-link {{ACTIVE_products}}" href="products.html">产品规格</a>
+      <a class="nav-link {{ACTIVE_financial}}" href="financial.html">财务模型</a>
+      <a class="nav-link {{ACTIVE_bp}}" href="bp.html">English BP</a>
+      <span class="nav-badge">CONFIDENTIAL</span>
+    </div>
+  </div>
+</nav>
+
+<div class="layout">
+  <aside class="sidebar">
+    <a class="back" href="index.html">← 返回首页</a>
+    <h4>目录</h4>
+    <ul class="toc" id="toc"></ul>
+  </aside>
+
+  <main class="content" id="content"></main>
+</div>
+
+<footer class="foot">
+  <div class="seal">— YC Power Strategy Series 2026 —</div>
+  <div>
+    <a href="index.html">首页</a> ·
+    <a href="strategy.html">战略报告</a> ·
+    <a href="export.html">外贸打法</a> ·
+    <a href="specs.html">海外规格</a> ·
+    <a href="overseas.html">出海深度</a> ·
+    <a href="products.html">产品规格</a> ·
+    <a href="financial.html">财务模型</a> ·
+    <a href="bp.html">English BP</a>
+  </div>
+  <div style="margin-top: 12px; font-size: 11px; color: var(--ink-mute);">
+    Confidential · For Internal Discussion Only · v1.0 · {{BUILD_DATE}}
+  </div>
+</footer>
+
+<script type="text/markdown" id="md-source">
+{{MARKDOWN_CONTENT}}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
